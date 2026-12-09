@@ -1,333 +1,674 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sushant — Internet Specimen</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Space Grotesk', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        rawblack: '#0a0a0a',
-                        rawwhite: '#f5f5f5',
-                        bordergray: '#262626',
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'glitch': 'glitch 1s infinite',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom Background Grid & Utilities */
-        body {
-            background-color: #0a0a0a;
-            color: #f5f5f5;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushant Singh | Future Doctor — Free Consultation Pre-Registration</title>
+  <link rel="icon" type="image/jpeg" href="photo.jpg" />
+  <style>
+    :root {
+      --bg: #070708;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-bg-hover: rgba(255, 255, 255, 0.075);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-border-strong: rgba(255, 255, 255, 0.26);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #ffffff;
+      --accent-text: #09090b;
+    }
 
-        /* Subtle Noise Grain Overlay */
-        .bg-noise {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Invert Hover Effect */
-        .invert-hover {
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .invert-hover:hover {
-            background-color: #f5f5f5 !important;
-            color: #0a0a0a !important;
-            transform: translateY(-2px);
-        }
-        .invert-hover:hover .icon-target {
-            color: #0a0a0a !important;
-        }
-        .invert-hover:hover .sub-text {
-            color: #333333 !important;
-        }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        /* Glitch effect for sarcastic status */
-        @keyframes glitch {
-            0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-            100% { transform: translate(0); }
-        }
-        .glitch-active {
-            animation: glitch 0.2s ease infinite;
-        }
+    /* Ambient monochrome depth orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0a0a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #262626;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #404040;
-        }
-    </style>
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+      top: -80px;
+      left: -60px;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.11), transparent 70%);
+      bottom: -100px;
+      right: -80px;
+      animation: floatOrb 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 18px) scale(1.06); }
+    }
+
+    /* Subtle ECG / pulse grid overlay */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--glass-border-strong);
+    }
+
+    /* Top Status Pill */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.82); }
+    }
+
+    .portfolio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .portfolio-chip:hover {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    /* Profile Hero */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #141416;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #18181b;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .rx-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #09090b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 390px;
+    }
+
+    /* Interactive Roadmap Pills */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .milestone {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .milestone:hover, .milestone.active {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .milestone-step {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .milestone.active .milestone-step {
+      color: #ffffff;
+    }
+
+    .milestone-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .milestone-detail {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      text-align: center;
+      line-height: 1.45;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Pre-registration Form */
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .counter-pill {
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field, .select-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus, .select-field:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .select-field option {
+      background: #121214;
+      color: #f5f5f7;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 4px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Confirmation State */
+    .confirmation-box {
+      display: none;
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .confirmation-box h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .confirmation-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .pass-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 12px;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Portfolio Footer Card */
+    .portfolio-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .portfolio-banner:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .portfolio-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .portfolio-banner-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .portfolio-banner-url {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .portfolio-banner:hover .arrow-circle {
+      background: #ffffff;
+      color: #09090b;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding: 0 8px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between p-4 sm:p-6 bg-noise font-sans selection:bg-white selection:text-black antialiased">
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-bg"></div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-rawwhite text-rawblack px-4 py-2 font-mono text-xs uppercase font-bold tracking-widest border border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,0.5)] transition-all duration-300 opacity-0 pointer-events-none z-50 flex items-center gap-2">
-        <i class="fa-solid fa-terminal"></i>
-        <span id="toast-msg">Copied to clipboard. Now go spread the spam.</span>
-    </div>
-
-    <!-- Sarcasm Level Bar Header -->
-    <header class="w-full max-w-xl flex items-center justify-between border-b border-bordergray pb-4 mb-8">
-        <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
-            <span class="font-mono text-xs tracking-wider text-neutral-400 uppercase">SYS_ONLINE // V3.14</span>
+  <main class="container">
+    <section class="glass-card">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>MBBS • Future Doctor</span>
         </div>
-        <div class="font-mono text-xs text-neutral-500 uppercase tracking-widest">
-            SUSHANT_SPECIMEN
+        <a href="https://sushantsingh.com.np" target="_blank" rel="noopener noreferrer" class="portfolio-chip">
+          Portfolio ↗
+        </a>
+      </div>
+
+      <!-- Profile Hero -->
+      <div class="profile-header">
+        <div class="avatar-ring">
+          <img 
+            src="photo.jpg" 
+            alt="Sushant Singh" 
+            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+          />
+          <div id="avatarFallback" class="avatar-fallback">SS</div>
+          <span class="rx-badge" title="Future Physician">Rx</span>
         </div>
-    </header>
+        <h1>Sushant Singh</h1>
+        <p class="subtitle">MBBS Student • Aspiring Physician</p>
+        <p class="bio">
+          Currently pursuing my MBBS journey with a commitment to accessible, patient-first healthcare. Pre-register below to receive priority access to free general health consultations once I begin clinical practice.
+        </p>
+      </div>
 
-    <!-- Main Container Card -->
-    <main class="w-full max-w-xl bg-rawblack border border-neutral-800 p-6 sm:p-8 relative shadow-[8px_8px_0px_0px_rgba(38,38,38,1)]">
-        
-        <!-- Top Action Buttons -->
-        <div class="absolute top-4 right-4 flex gap-2">
-            <button onclick="shareProfile()" title="Share Page" class="w-8 h-8 flex items-center justify-center border border-neutral-800 hover:border-white transition text-neutral-400 hover:text-white">
-                <i class="fa-solid fa-share-nodes text-xs"></i>
-            </button>
+      <!-- Interactive Medical Journey Milestones -->
+      <div class="roadmap" id="roadmap">
+        <div class="milestone active" data-detail="Building strong clinical foundations in anatomy, physiology, biochemistry, and patient care.">
+          <div class="milestone-step">Stage 01</div>
+          <div class="milestone-title">MBBS Studies</div>
         </div>
-
-        <!-- Profile Header Section -->
-        <section class="flex flex-col items-center text-center">
-            
-            <!-- Avatar Frame -->
-            <div class="relative group">
-                <div class="w-28 h-28 sm:w-32 sm:w-32 rounded-full border-2 border-white p-1 mb-3 overflow-hidden bg-neutral-900 transition-transform duration-300 group-hover:scale-105 relative">
-                    <img id="profile-img" src="photo.jpg" alt="Sushant" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover grayscale contrast-125 filter group-hover:grayscale-0 transition duration-500">
-                </div>
-                <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-black border border-neutral-700 px-2 py-0.5 text-[10px] font-mono text-neutral-400 whitespace-nowrap">
-                    <span id="img-caption">Yes, this is my real face.</span>
-                </div>
-            </div>
-
-            <!-- Identity Info -->
-            <h1 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight mt-5 mb-1 font-sans">
-                Sushant
-            </h1>
-            
-            <p id="tagline" class="font-mono text-xs sm:text-sm text-neutral-400 max-w-md mb-3">
-                Professional internet user & expert procrastinator.
-            </p>
-
-            <!-- Location Badge -->
-            <div class="flex items-center gap-2 border border-neutral-800 bg-neutral-950 px-3 py-1 font-mono text-xs text-neutral-300 mb-6">
-                <i class="fa-solid fa-location-dot text-neutral-500 text-[10px]"></i>
-                <span id="location-text">Wasting oxygen in: Birgunj, Nepal</span>
-            </div>
-
-            <!-- Interactive Dynamic Quote Generator -->
-            <div class="w-full bg-neutral-950 border border-neutral-800 p-3 mb-8 text-left relative group">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="font-mono text-[10px] uppercase text-neutral-500 tracking-widest">// Vibe Status</span>
-                    <button onclick="generateNewQuote()" class="font-mono text-[10px] text-neutral-400 hover:text-white underline cursor-pointer">
-                        [Reroll Thought]
-                    </button>
-                </div>
-                <p id="dynamic-quote" class="font-mono text-xs text-neutral-300 italic min-h-[32px] flex items-center">
-                    "Welcome to my over-engineered page of shameless self-promotion."
-                </p>
-            </div>
-        </section>
-
-        <!-- Links List Section -->
-        <section class="space-y-3" id="links-container">
-            <!-- Link Items are injected dynamically by JavaScript based on Sarcasm Mode -->
-        </section>
-
-        <!-- Interactive Terminal Footnote -->
-        <section class="mt-8 pt-6 border-t border-neutral-800 text-center font-mono text-xs text-neutral-500">
-            <p id="footer-note">Warning: Clicking links above may decrease productivity by 84%.</p>
-        </section>
-    </main>
-
-    <!-- Simple Footer -->
-    <footer class="mt-8 mb-4 font-mono text-[11px] text-neutral-600 text-center">
-        <p>© <span id="year"></span> SUSHANT. ALL RIGHTS RESERVED (NOT THAT THERE'S MUCH TO STEAL).</p>
-    </footer>
-
-    <!-- Image Modal for changing URL -->
-    <div id="image-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-rawblack border border-white p-6 w-full max-w-md relative shadow-[8px_8px_0px_0px_rgba(255,255,255,1)]">
-            <h3 class="font-mono text-sm uppercase font-bold text-white mb-2">// Update Photo URL</h3>
-            <p class="font-mono text-xs text-neutral-400 mb-4">Paste a direct link to any image to update your vibe specimen image.</p>
-            
-            <input type="text" id="image-url-input" placeholder="https://example.com/your-pic.jpg" class="w-full bg-neutral-900 border border-neutral-700 p-2 font-mono text-xs text-white mb-4 focus:outline-none focus:border-white">
-            
-            <div class="flex justify-end gap-2 font-mono text-xs">
-                <button onclick="closeImageModal()" class="px-4 py-2 border border-neutral-700 text-neutral-400 hover:text-white">Cancel</button>
-                <button onclick="updateImage()" class="px-4 py-2 bg-white text-black font-bold hover:bg-neutral-200">Apply Image</button>
-            </div>
+        <div class="milestone" data-detail="Hands-on hospital ward rotations, diagnostics, and supervised patient consultations.">
+          <div class="milestone-step">Stage 02</div>
+          <div class="milestone-title">Internship</div>
         </div>
-    </div>
+        <div class="milestone" data-detail="Licensed medical practice—priority free initial consultations for early supporters.">
+          <div class="milestone-step">Stage 03</div>
+          <div class="milestone-title">Dr. Sushant</div>
+        </div>
+      </div>
+      <div class="milestone-detail" id="milestoneDetail">
+        Building strong clinical foundations in anatomy, physiology, biochemistry, and patient care.
+      </div>
 
-    <!-- JavaScript Application Logic -->
-    <script>
-        // Set Current Year
-        document.getElementById('year').textContent = new Date().getFullYear();
+      <!-- Free Consultation Pre-Registration -->
+      <div class="section-label">
+        <span>Free Consultation Pre-Register</span>
+        <span class="counter-pill" id="slotCounter">142 Pre-Registered</span>
+      </div>
 
-        const linkData = [
-            {
-                name: 'Instagram',
-                icon: 'fa-brands fa-instagram',
-                url: 'https://instagram.com',
-                desc: 'Where I post curated fake perfection'
-            },
-            {
-                name: 'YouTube',
-                icon: 'fa-brands fa-youtube',
-                url: 'https://youtube.com',
-                desc: 'Videos I swore I would edit last week'
-            },
-            {
-                name: 'Facebook',
-                icon: 'fa-brands fa-facebook',
-                url: 'https://facebook.com',
-                desc: 'Mostly here to remember birthdays I do not care about'
-            },
-            {
-                name: 'TikTok',
-                icon: 'fa-brands fa-tiktok',
-                url: 'https://tiktok.com',
-                desc: 'Ruining my dopamine receptors 15 seconds at a time'
-            },
-            {
-                name: 'GitHub',
-                icon: 'fa-brands fa-github',
-                url: 'https://github.com',
-                desc: 'Where code goes to sit as unfinished drafts'
-            },
-            {
-                name: 'LinkedIn',
-                icon: 'fa-brands fa-linkedin-in',
-                url: 'https://linkedin.com',
-                desc: 'Pretending to be corporate, synergistic and professional'
-            },
-            {
-                name: 'Blogger',
-                icon: 'fa-solid fa-blog',
-                url: 'https://blogger.com',
-                desc: 'Rants and unsolicited opinions no one asked for'
-            }
-        ];
+      <form class="form-group" id="preregForm">
+        <input type="text" id="fullName" class="input-field" placeholder="Your Full Name" required />
+        <input type="text" id="contactInfo" class="input-field" placeholder="Email or Phone / WhatsApp" required />
+        <select id="consultType" class="select-field" required>
+          <option value="" disabled selected>Select Consultation Interest</option>
+          <option value="General Health Checkup">General Health & Wellness Checkup</option>
+          <option value="Preventive Care">Preventive Care & Lifestyle Guidance</option>
+          <option value="Family Consultation">Family Health Consultation</option>
+          <option value="Online Tele-Consultation">Online Tele-Consultation</option>
+        </select>
+        <button type="submit" class="btn-primary">
+          <span>Reserve Free Consultation Pass</span>
+          <span>→</span>
+        </button>
+      </form>
 
-        const sarcasticQuotes = [
-            "Welcome to my over-engineered page of self-promotion.",
-            "Status: Probably scrolling or debugging something that shouldn't be broken.",
-            "I promise I look more active online than I am in real life.",
-            "Simultaneously overthinking and underperforming.",
-            "Yes, I really built a website just to put 7 links on it.",
-            "ERROR 404: Motivation not found. Proceed at your own risk.",
-            "Human specimen currently converting coffee into buggy JavaScript."
-        ];
+      <div class="confirmation-box" id="confirmationBox">
+        <h3>Priority Pass Reserved</h3>
+        <p id="confirmMessage">Thank you! You are officially on the priority list for a free consultation when I start practicing.</p>
+        <div class="pass-code" id="passCode">PASS-SS-0000</div>
+        <br />
+        <button type="button" class="reset-link" id="resetBtn">Register another person</button>
+      </div>
+    </section>
 
-        // Render Links Component
-        function renderLinks() {
-            const container = document.getElementById('links-container');
-            container.innerHTML = '';
+    <!-- Portfolio Redirect Banner -->
+    <a href="https://sushantsingh.com.np" target="_blank" rel="noopener noreferrer" class="portfolio-banner">
+      <div class="portfolio-banner-left">
+        <span class="portfolio-banner-title">Explore My Full Portfolio</span>
+        <span class="portfolio-banner-url">sushantsingh.com.np</span>
+      </div>
+      <div class="arrow-circle">↗</div>
+    </a>
 
-            linkData.forEach((link) => {
-                const el = document.createElement('a');
-                el.href = link.url;
-                el.target = "_blank";
-                el.rel = "noopener noreferrer";
-                el.className = "invert-hover flex items-center justify-between p-3.5 bg-neutral-950 border border-neutral-800 text-white transition group cursor-pointer";
+    <p class="disclaimer">
+      Note: Currently an MBBS student. Consultations will be provided strictly after obtaining full medical licensure. For urgent medical issues, please visit a licensed hospital immediately.
+    </p>
+  </main>
 
-                el.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 flex items-center justify-center border border-neutral-800 bg-black icon-target text-white group-hover:border-black transition">
-                            <i class="${link.icon} text-sm"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="font-mono text-sm font-bold tracking-wide uppercase">${link.name}</div>
-                            <div class="sub-text font-mono text-[11px] text-neutral-400">${link.desc}</div>
-                        </div>
-                    </div>
-                    <div class="font-mono text-xs text-neutral-500 group-hover:text-black transition">
-                        [<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>]
-                    </div>
-                `;
-                container.appendChild(el);
-            });
-        }
+  <script>
+    // Interactive Roadmap Switching
+    const milestones = document.querySelectorAll('.milestone');
+    const detailBox = document.getElementById('milestoneDetail');
 
-        // Generate Random Quote
-        function generateNewQuote() {
-            const randomIndex = Math.floor(Math.random() * sarcasticQuotes.length);
-            const quoteEl = document.getElementById('dynamic-quote');
-            
-            quoteEl.style.opacity = '0';
-            setTimeout(() => {
-                quoteEl.textContent = `"${sarcasticQuotes[randomIndex]}"`;
-                quoteEl.style.opacity = '1';
-            }, 150);
-        }
+    milestones.forEach((item) => {
+      item.addEventListener('click', () => {
+        milestones.forEach((m) => m.classList.remove('active'));
+        item.classList.add('active');
+        detailBox.textContent = item.getAttribute('data-detail');
+      });
+    });
 
-        // Toast Notification System
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            toastMsg.textContent = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            toast.classList.add('opacity-100');
+    // Interactive Pre-Registration Form with LocalStorage Persistence
+    const form = document.getElementById('preregForm');
+    const confirmationBox = document.getElementById('confirmationBox');
+    const confirmMessage = document.getElementById('confirmMessage');
+    const passCodeEl = document.getElementById('passCode');
+    const slotCounter = document.getElementById('slotCounter');
+    const resetBtn = document.getElementById('resetBtn');
 
-            setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 3000);
-        }
+    let baseCount = parseInt(localStorage.getItem('ss_prereg_count') || '142', 10);
+    slotCounter.textContent = `${baseCount} Pre-Registered`;
 
-        // Share Page Feature
-        function shareProfile() {
-            const tempInput = document.createElement('input');
-            tempInput.value = window.location.href;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+    function showConfirmation(data) {
+      form.style.display = 'none';
+      confirmationBox.style.display = 'block';
+      confirmMessage.textContent = `Thank you, ${data.name}! Your priority pass for a free ${data.type.toLowerCase()} is saved.`;
+      passCodeEl.textContent = data.code;
+    }
 
-            showToast("Profile link copied! Now go paste it somewhere unwanted.");
-        }
+    const savedPass = localStorage.getItem('ss_prereg_pass');
+    if (savedPass) {
+      try {
+        showConfirmation(JSON.parse(savedPass));
+      } catch (e) {
+        localStorage.removeItem('ss_prereg_pass');
+      }
+    }
 
-        // Initialize Application
-        window.onload = function() {
-            renderLinks();
-            generateNewQuote();
-        };
-    </script>
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const type = document.getElementById('consultType').value;
+
+      if (!name || !contact || !type) return;
+
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const code = `DR-SS-${randomNum}`;
+
+      baseCount += 1;
+      localStorage.setItem('ss_prereg_count', baseCount.toString());
+      slotCounter.textContent = `${baseCount} Pre-Registered`;
+
+      const passData = { name, contact, type, code };
+      localStorage.setItem('ss_prereg_pass', JSON.stringify(passData));
+      showConfirmation(passData);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      localStorage.removeItem('ss_prereg_pass');
+      form.reset();
+      confirmationBox.style.display = 'none';
+      form.style.display = 'flex';
+    });
+  </script>
 </body>
 </html>
